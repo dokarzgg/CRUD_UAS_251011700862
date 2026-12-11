@@ -1,0 +1,459 @@
+:root {
+    --pine-900: #1B3B2B;
+    --pine-800: #234936;
+    --linen-50: #FAF7F2;
+    --linen-100: #F2ECE1;
+    --surface-white: #FFFFFF;
+    --border-warm: #DFD7C8;
+    --ink-900: #222925;
+    --ink-600: #525C56;
+    --sage-200: #D7E4DC;
+    --accent-600: #A8431F;
+    --accent-700: #8F3717;
+    --accent-tint: #FBF0EB;
+    --success-fg: #1E6F4B;
+    --success-bg: #E8F5EE;
+    --warn-fg: #854D0E;
+    --warn-bg: #FEF3C7;
+    --danger-fg: #B42318;
+    --danger-bg: #FEECEC;
+    --radius-card: 10px;
+    --radius-control: 8px;
+    --radius-tag: 6px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--linen-50);
+    color: var(--ink-900);
+    line-height: 1.6;
+}
+
+h1, h2, .font-display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+#beranda,
+#katalog {
+    scroll-margin-top: 76px;
+}
+
+/* Indikator fokus keyboard yang selalu terlihat */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--accent-600);
+    outline-offset: 2px;
+}
+
+.bg-pine a:focus-visible,
+.bg-pine button:focus-visible,
+.admin-sidebar a:focus-visible,
+.admin-sidebar button:focus-visible {
+    outline: 3px solid #F6C5AE;
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 1100;
+    background-color: var(--pine-900);
+    color: var(--linen-50);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 var(--radius-control) 0;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* Navbar Publik */
+.public-navbar {
+    background-color: rgba(250, 247, 242, 0.96);
+    border-bottom: 1px solid var(--border-warm);
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-control);
+    background-color: var(--pine-900);
+    color: var(--linen-50);
+    flex-shrink: 0;
+}
+
+.public-nav-link {
+    color: var(--ink-900);
+    font-weight: 500;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-control);
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.public-nav-link:hover,
+.public-nav-link.active {
+    background-color: var(--linen-100);
+    color: var(--pine-900);
+}
+
+/* Tombol Kustom */
+.btn-accent {
+    background-color: var(--accent-600);
+    border-color: var(--accent-600);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: var(--radius-control);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+    background-color: var(--accent-700);
+    border-color: var(--accent-700);
+    color: #FFFFFF;
+}
+
+.btn-pine {
+    background-color: var(--pine-900);
+    border-color: var(--pine-900);
+    color: var(--linen-50);
+    font-weight: 600;
+    border-radius: var(--radius-control);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+}
+
+.btn-pine:hover,
+.btn-pine:focus-visible {
+    background-color: var(--pine-800);
+    border-color: var(--pine-800);
+    color: #FFFFFF;
+}
+
+.btn-outline-pine {
+    background-color: transparent;
+    border: 1px solid var(--pine-900);
+    color: var(--pine-900);
+    font-weight: 600;
+    border-radius: var(--radius-control);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+}
+
+.btn-outline-pine:hover,
+.btn-outline-pine:focus-visible {
+    background-color: var(--pine-900);
+    color: #FFFFFF;
+}
+
+.btn-edit-warm {
+    background-color: #FEF3C7;
+    border: 1px solid #D97706;
+    color: #451A03;
+    font-weight: 600;
+    border-radius: var(--radius-control);
+}
+
+.btn-edit-warm:hover {
+    background-color: #FDE68A;
+    color: #451A03;
+}
+
+.btn-delete-tone {
+    background-color: var(--danger-fg);
+    border-color: var(--danger-fg);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: var(--radius-control);
+}
+
+.btn-delete-tone:hover {
+    background-color: #911B12;
+    border-color: #911B12;
+    color: #FFFFFF;
+}
+
+/* Permukaan & Kartu */
+.surface-card {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-card);
+}
+
+.surface-warm {
+    background-color: var(--linen-100);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-card);
+}
+
+.produk-card {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: border-color 150ms ease, transform 150ms ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.produk-card:hover {
+    border-color: var(--pine-900);
+    transform: translateY(-2px);
+}
+
+.produk-card-media {
+    aspect-ratio: 4 / 3;
+    background-color: var(--linen-100);
+    border-bottom: 1px solid var(--border-warm);
+    overflow: hidden;
+}
+
+.produk-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tag-kategori {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--pine-900);
+    background-color: var(--linen-100);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-tag);
+    padding: 0.22rem 0.6rem;
+}
+
+.badge-stok {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: var(--radius-tag);
+    padding: 0.22rem 0.6rem;
+}
+
+.badge-stok-success {
+    color: var(--success-fg);
+    background-color: var(--success-bg);
+}
+
+.badge-stok-warning {
+    color: var(--warn-fg);
+    background-color: var(--warn-bg);
+}
+
+.badge-stok-danger {
+    color: var(--danger-fg);
+    background-color: var(--danger-bg);
+}
+
+.chip-filter {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border-warm);
+    background-color: var(--surface-white);
+    color: var(--ink-900);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.chip-filter:hover {
+    border-color: var(--pine-900);
+    background-color: var(--linen-100);
+    color: var(--pine-900);
+}
+
+.chip-filter.active {
+    background-color: var(--pine-900);
+    border-color: var(--pine-900);
+    color: #FFFFFF;
+}
+
+.category-tile {
+    display: block;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-card);
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    height: 100%;
+    transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.category-tile:hover {
+    border-color: var(--pine-900);
+    transform: translateY(-2px);
+}
+
+/* Input Formulir */
+.form-control,
+.form-select {
+    border-radius: var(--radius-control);
+    border-color: #C9BFA9;
+    min-height: 44px;
+}
+
+textarea.form-control {
+    min-height: 110px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pine-900);
+    box-shadow: 0 0 0 0.2rem rgba(27, 59, 43, 0.16);
+}
+
+.text-muted-warm {
+    color: var(--ink-600) !important;
+}
+
+.text-accent {
+    color: var(--accent-600) !important;
+}
+
+.bg-pine {
+    background-color: var(--pine-900);
+    color: var(--linen-50);
+}
+
+/* Pagination Bootstrap */
+.pagination .page-link {
+    color: var(--pine-900);
+    border-color: var(--border-warm);
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--pine-900);
+    border-color: var(--pine-900);
+    color: #FFFFFF;
+}
+
+/* Layout Admin */
+.admin-shell {
+    min-height: 100vh;
+    display: flex;
+    background-color: var(--linen-50);
+}
+
+.admin-sidebar {
+    width: 260px;
+    background-color: var(--pine-900);
+    color: var(--linen-50);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar-link {
+    color: #D7E4DC;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    min-height: 44px;
+    border-radius: var(--radius-control);
+    font-weight: 500;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+}
+
+.admin-sidebar-link.active {
+    background-color: var(--accent-600);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.admin-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    background-color: var(--surface-white);
+    border-bottom: 1px solid var(--border-warm);
+    padding: 0.85rem 1.5rem;
+}
+
+.admin-thumb {
+    width: 56px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-warm);
+    background-color: var(--linen-100);
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+@media (max-width: 991.98px) {
+    .btn,
+    .btn-sm {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
