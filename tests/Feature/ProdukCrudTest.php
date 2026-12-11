@@ -216,4 +216,35 @@ class ProdukCrudTest extends TestCase
         $this->assertStringContainsString('laporan-data-produk.pdf', (string) $response->headers->get('content-disposition'));
         $this->assertStringStartsWith('%PDF-', $response->getContent());
     }
+
+    public function test_route_gambar_produk_menyajikan_gambar_saat_symlink_tidak_tersedia_dan_mendukung_proxy_https(): void
+    {
+        Storage::fake('public');
+        $this->seed(DatabaseSeeder::class);
+        $admin = User::where('username', 'admin')->firstOrFail();
+        $this->actingAs($admin);
+
+        $this->post(route('produk.store'), [
+            'nama_produk' => 'Produk Gambar Route',
+            'kategori' => 'Elektronik',
+            'harga' => 99000,
+            'stok' => 5,
+            'gambar' => $this->fakePngFile('uji-route.png'),
+        ])->assertRedirect(route('produk.index'));
+
+        $produk = Produk::where('nama_produk', 'Produk Gambar Route')->firstOrFail();
+
+        $gambarResponse = $this->get(route('produk.gambar', $produk));
+        $gambarResponse->assertOk();
+        $this->assertStringStartsWith('image/', (string) $gambarResponse->headers->get('content-type'));
+
+        $proxyHome = $this->withHeaders([
+            'Host' => 'crud-uas.wasmer.app',
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'crud-uas.wasmer.app',
+        ])->get(route('home.produk'));
+        $proxyHome->assertOk();
+        $proxyHome->assertSee('https://crud-uas.wasmer.app/gambar-produk/'.$produk->id_produk, false);
+        $proxyHome->assertSee('https://crud-uas.wasmer.app/css/toko.css', false);
+    }
 }

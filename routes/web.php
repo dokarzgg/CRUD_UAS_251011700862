@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produk', [HomeController::class, 'produk'])->name('home.produk');
 Route::get('/produk-publik/{produk}', [HomeController::class, 'show'])->name('home.show');
+Route::get('/gambar-produk/{produk}', [HomeController::class, 'gambar'])->name('produk.gambar');
 
 // Autentikasi Admin (khusus tamu / belum login)
 Route::middleware('guest')->group(function () {

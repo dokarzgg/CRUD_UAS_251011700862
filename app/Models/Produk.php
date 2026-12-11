@@ -87,7 +87,11 @@ class Produk extends Model
             return $this->gambar;
         }
 
-        return asset('storage/'.$this->gambar);
+        if (is_file(public_path('storage/'.$this->gambar))) {
+            return asset('storage/'.$this->gambar);
+        }
+
+        return route('produk.gambar', $this);
     }
 
     /**

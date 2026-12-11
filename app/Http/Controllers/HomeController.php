@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Produk;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class HomeController extends Controller
 {
@@ -89,5 +93,26 @@ class HomeController extends Controller
             ->get();
 
         return view('home.show', compact('produk', 'produkTerkait'));
+    }
+
+    /**
+     * Menyajikan gambar produk dari disk publik ketika symlink public/storage tidak tersedia.
+     */
+    public function gambar(Produk $produk): BinaryFileResponse|RedirectResponse
+    {
+        if (empty($produk->gambar)) {
+            abort(404);
+        }
+
+        if (Str::startsWith($produk->gambar, ['http://', 'https://'])) {
+            return redirect()->away($produk->gambar);
+        }
+
+        abort_unless(Storage::disk('public')->exists($produk->gambar), 404);
+
+        return response()->file(
+            Storage::disk('public')->path($produk->gambar),
+            ['Cache-Control' => 'public, max-age=86400']
+        );
     }
 }
