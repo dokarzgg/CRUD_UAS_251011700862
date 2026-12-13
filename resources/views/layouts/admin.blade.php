@@ -41,7 +41,7 @@
                     <i class="bi bi-plus-square" aria-hidden="true"></i>
                     <span>Tambah Produk</span>
                 </a>
-                <a href="{{ route('produk.pdf') }}" class="admin-sidebar-link">
+                <a href="{{ route('produk.pdf') }}" target="_blank" rel="noopener noreferrer" class="admin-sidebar-link">
                     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
                     <span>Export PDF</span>
                 </a>
@@ -84,7 +84,7 @@
                     <i class="bi bi-plus-square" aria-hidden="true"></i>
                     <span>Tambah Produk</span>
                 </a>
-                <a href="{{ route('produk.pdf') }}" class="admin-sidebar-link">
+                <a href="{{ route('produk.pdf') }}" target="_blank" rel="noopener noreferrer" class="admin-sidebar-link">
                     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
                     <span>Export PDF</span>
                 </a>

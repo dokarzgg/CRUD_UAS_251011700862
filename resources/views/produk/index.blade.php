@@ -24,7 +24,7 @@
                     <i class="bi bi-plus-lg" aria-hidden="true"></i>
                     <span>Tambah Data</span>
                 </a>
-                <a href="{{ route('produk.pdf') }}" class="btn btn-outline-pine">
+                <a href="{{ route('produk.pdf') }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-pine">
                     <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
                     <span>Export PDF</span>
                 </a>

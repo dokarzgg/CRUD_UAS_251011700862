@@ -140,7 +140,7 @@ class ProdukController extends Controller
     }
 
     /**
-     * Mengekspor seluruh data produk ke dokumen PDF siap unduh.
+     * Menampilkan laporan PDF seluruh data produk secara inline di browser.
      */
     public function exportPdf(): Response
     {
@@ -156,7 +156,7 @@ class ProdukController extends Controller
             compact('produks', 'totalProduk', 'totalStok', 'totalNilaiStok', 'tanggalCetak', 'canEmbedImages')
         )->setPaper('a4', 'landscape');
 
-        return $pdf->download('laporan-data-produk.pdf');
+        return $pdf->stream('laporan-data-produk.pdf');
     }
 
     /**

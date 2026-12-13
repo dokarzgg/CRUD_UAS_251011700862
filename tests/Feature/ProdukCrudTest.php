@@ -213,6 +213,7 @@ class ProdukCrudTest extends TestCase
         $response = $this->get(route('produk.pdf'));
         $response->assertOk();
         $response->assertHeader('content-type', 'application/pdf');
+        $this->assertStringContainsString('inline', (string) $response->headers->get('content-disposition'));
         $this->assertStringContainsString('laporan-data-produk.pdf', (string) $response->headers->get('content-disposition'));
         $this->assertStringStartsWith('%PDF-', $response->getContent());
     }

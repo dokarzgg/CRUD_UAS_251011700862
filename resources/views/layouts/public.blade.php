@@ -79,7 +79,7 @@
                         Katalog produk toko ritel umum dengan informasi stok, kategori, dan harga Rupiah yang terkelola secara terpusat.
                     </p>
                     <p class="small mb-0" style="color: #D7E4DC;">
-                        Pembuat: <strong class="text-white">[Nama Mahasiswa]</strong> &middot;
+                        Pembuat: <strong class="text-white">Muhammad Dafa Abiyyu</strong> &middot;
                         NIM: <strong class="text-white">251011700862</strong> &middot;
                         Prodi Sistem Informasi S-1, Universitas Pamulang
                     </p>
